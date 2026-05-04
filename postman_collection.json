@@ -1,0 +1,107 @@
+{
+	"info": {
+		"_postman_id": "6d3b4f5a-7e1a-4d9a-8c1b-2b3c4d5e6f7a",
+		"name": "Gym Modular Monolith",
+		"description": "Endpoints para el sistema de control de acceso y engagement del gimnasio.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Access Control",
+			"item": [
+				{
+					"name": "Record Check-in",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"user_id\": \"user_12345\",\n    \"gate_id\": \"gate_north_01\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/check-in",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"check-in"
+							]
+						},
+						"description": "Registra una entrada física de un usuario por un torno específico."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Engagement",
+			"item": [
+				{
+					"name": "Get User Dashboard",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/dashboard/user_12345",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"dashboard",
+								"user_12345"
+							]
+						},
+						"description": "Obtiene el historial de accesos del usuario junto con las frases motivacionales recibidas (Modelo de Lectura)."
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8000",
+			"type": "string"
+		}
+	]
+}
